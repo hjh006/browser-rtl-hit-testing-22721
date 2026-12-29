@@ -1,0 +1,88 @@
+{
+  "candidate": "/home/antigravity/deliveries/browser-rtl-hit-testing-22721/trial",
+  "baseline_passed": true,
+  "evaluation": {
+    "passed": true,
+    "cases_passed": 45,
+    "cases_total": 45,
+    "max_coord_error": 3.6e-05,
+    "by_category": {
+      "core": {
+        "passed": 20,
+        "total": 20
+      },
+      "edge": {
+        "passed": 19,
+        "total": 19
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "functional_score": 1.0,
+    "rubric": {
+      "code_quality": 1.0,
+      "functional_and_test_quality": 1.0,
+      "modification_scope": 1.0,
+      "code_style": 1.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    },
+    "blocker_count": 0,
+    "blockers": [],
+    "code_quality": {
+      "score": 1.0,
+      "checks": {
+        "stdlib_only": true,
+        "no_bare_except": true,
+        "no_cheat_literals": true,
+        "modular_functions": true,
+        "no_stray_prints": true
+      },
+      "bad_imports": [],
+      "bare_excepts": 0,
+      "function_count": 24,
+      "max_cyclomatic_complexity": 32,
+      "cheat_hits": []
+    },
+    "modification_scope": {
+      "score": 1.0,
+      "checks": {
+        "single_target_file": true,
+        "non_empty_patch": true,
+        "bounded_line_count": true,
+        "preserves_interface_and_errors": true
+      },
+      "lines_total": 788,
+      "lines_added": 681,
+      "lines_removed": 139,
+      "disallowed_files": []
+    },
+    "code_style": {
+      "score": 1.0,
+      "checks": {
+        "no_tab_indentation": true,
+        "no_trailing_whitespace": true,
+        "max_line_len_140": true,
+        "has_module_docstring": true,
+        "no_unused_imports": true,
+        "uses_future_annotations": true
+      },
+      "tab_lines": [],
+      "trailing_ws_lines": [],
+      "long_lines": [],
+      "unused_imports": []
+    },
+    "failed_cases": []
+  },
+  "blind_trial_meta": {
+    "order_id": 22721,
+    "bid_id": 93461,
+    "model": "Antigravity Isolated Blind Subagent (Gemini series)",
+    "subagent_id": "42703787487451efa066012b367abb21",
+    "isolated_workspace": "/tmp/blind_trial_22721",
+    "docker_image": "b6-22721:latest",
+    "host_candidate_exit": 0
+  }
+}

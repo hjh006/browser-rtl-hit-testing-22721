@@ -1,0 +1,75 @@
+{
+  "description": "10 targeted semantic mutants injected into solution/engine.py (including Bid #93461 mandatory fault controls: scroll sign flip, double scaling, and wrong occlusion) to prove 10/10 (100%) kill rate.",
+  "mutants": [
+    {
+      "id": "M01_scroll_sign_flip",
+      "defect_class": "scroll_sign",
+      "description": "Flip horizontal scroll mapping sign from +scroll_origin_x to -scroll_origin_x",
+      "find": "px = (alx - anc.client_x0) + anc.scroll_origin_x",
+      "replace": "px = (alx - anc.client_x0) - anc.scroll_origin_x"
+    },
+    {
+      "id": "M02_double_scaling",
+      "defect_class": "double_scaling",
+      "description": "Apply scale factor twice (sx*sx, sy*sy) causing double scaling and breaking negative-scale reflection",
+      "find": "step = (sx, 0.0, 0.0, sy, 0.0, 0.0)",
+      "replace": "step = (sx * sx, 0.0, 0.0, sy * sy, 0.0, 0.0)"
+    },
+    {
+      "id": "M03_wrong_occlusion_stacking_order",
+      "defect_class": "wrong_occlusion",
+      "description": "Invert positive z-index stacking context sort order causing wrong occlusion",
+      "find": "for _, _, pos_node in sorted(pos_scs, key=lambda item: (item[0], item[1])):",
+      "replace": "for _, _, pos_node in sorted(pos_scs, key=lambda item: (-item[0], item[1])):"
+    },
+    {
+      "id": "M04_rtl_ignores_max_scroll_right_origin",
+      "defect_class": "rtl_right_origin",
+      "description": "Omit max_scroll_x right-edge alignment in RTL horizontal scroll mapping",
+      "find": "node.scroll_origin_x = max_scroll_x + clamped_sl",
+      "replace": "node.scroll_origin_x = clamped_sl"
+    },
+    {
+      "id": "M05_rtl_scrollbar_on_right_instead_of_left",
+      "defect_class": "rtl_scrollbar_gutter",
+      "description": "Place RTL vertical scrollbar gutter on the right side like LTR instead of the left",
+      "find": "    if node.effective_direction == \"rtl\":\n        node.client_x0 = sb_w\n        node.client_x1 = node.width",
+      "replace": "    if node.effective_direction == \"rtl\":\n        node.client_x0 = 0.0\n        node.client_x1 = node.width - sb_w"
+    },
+    {
+      "id": "M06_overflow_clip_treated_as_scrollable",
+      "defect_class": "overflow_clip",
+      "description": "Treat overflow:clip as scrollable instead of clip-only",
+      "find": "SCROLL_OVERFLOWS = frozenset({\"hidden\", \"scroll\", \"auto\"})",
+      "replace": "SCROLL_OVERFLOWS = frozenset({\"hidden\", \"scroll\", \"auto\", \"clip\"})"
+    },
+    {
+      "id": "M07_transform_origin_ignored",
+      "defect_class": "transform_origin",
+      "description": "Default transform_origin to (0, 0) instead of CSS 50% 50% center (width/2, height/2)",
+      "find": "ox, oy = node.width / 2.0, node.height / 2.0",
+      "replace": "ox, oy = 0.0, 0.0"
+    },
+    {
+      "id": "M08_singular_matrix_not_rejected",
+      "defect_class": "singular_matrix",
+      "description": "Return identity instead of None for singular (det == 0) transform matrices",
+      "find": "    if not math.isfinite(det) or abs(det) <= SINGULAR_EPS:\n        return None",
+      "replace": "    if not math.isfinite(det) or abs(det) <= SINGULAR_EPS:\n        return IDENTITY_MATRIX"
+    },
+    {
+      "id": "M09_absolute_always_uses_dom_parent_cb",
+      "defect_class": "containing_block",
+      "description": "Force position:absolute to use immediate DOM parent instead of positioned/transformed CB",
+      "find": "        elif node.position == \"absolute\":\n            cb = nearest_pos_or_tf if nearest_pos_or_tf is not None else root",
+      "replace": "        elif node.position == \"absolute\":\n            cb = dom_parent"
+    },
+    {
+      "id": "M10_pointer_events_none_blocks_auto_descendant",
+      "defect_class": "pointer_events_recovery",
+      "description": "Prevent pointer_events='auto' descendant recovery under a pointer_events='none' ancestor",
+      "find": "node.effective_pointer_events = node.pointer_events if node.pointer_events is not None else parent_pe",
+      "replace": "node.effective_pointer_events = \"none\" if parent_pe == \"none\" else (node.pointer_events or \"auto\")"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+test_01_cli_sample_invocation (test_base.TestBaselineHitTesting.test_01_cli_sample_invocation) ... ok
+test_02_single_root_hit_and_miss (test_base.TestBaselineHitTesting.test_02_single_root_hit_and_miss) ... ok
+test_03_nested_ltr_child_wins_over_parent (test_base.TestBaselineHitTesting.test_03_nested_ltr_child_wins_over_parent) ... ok
+test_04_overlapping_static_siblings_later_dom_wins (test_base.TestBaselineHitTesting.test_04_overlapping_static_siblings_later_dom_wins) ... ok
+test_05_half_open_boundaries_and_adjacent_seam (test_base.TestBaselineHitTesting.test_05_half_open_boundaries_and_adjacent_seam) ... ok
+test_06_simple_ltr_scroll_container (test_base.TestBaselineHitTesting.test_06_simple_ltr_scroll_container) ... ok
+test_07_viewport_bounds_reject_outside_queries (test_base.TestBaselineHitTesting.test_07_viewport_bounds_reject_outside_queries) ... ok
+test_08_display_none_and_zero_size_skipped (test_base.TestBaselineHitTesting.test_08_display_none_and_zero_size_skipped) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.179s
+
+OK

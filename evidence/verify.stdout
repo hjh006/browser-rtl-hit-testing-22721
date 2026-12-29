@@ -1,0 +1,141 @@
+{
+  "task_id": "browser-rtl-hit-testing-22721",
+  "order_id": 22721,
+  "bid_id": 93461,
+  "python_version": "3.12.16",
+  "overall_passed": true,
+  "starter_control": {
+    "baseline_8_passed": true,
+    "hidden_passed": false,
+    "cases_passed": 10,
+    "cases_total": 45,
+    "blocker_count": 159,
+    "max_coord_error": 173.75,
+    "rubric_100": 66.08
+  },
+  "reference_control": {
+    "baseline_8_passed": true,
+    "solution_self_tests_passed": true,
+    "hidden_passed": true,
+    "cases_passed": 45,
+    "cases_total": 45,
+    "by_category": {
+      "core": {
+        "passed": 20,
+        "total": 20
+      },
+      "edge": {
+        "passed": 19,
+        "total": 19
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "blocker_count": 0,
+    "max_coord_error": 3.6e-05,
+    "rubric": {
+      "code_quality": 1.0,
+      "functional_and_test_quality": 1.0,
+      "modification_scope": 1.0,
+      "code_style": 1.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    }
+  },
+  "mutation_testing": {
+    "killed": 10,
+    "total": 10,
+    "kill_rate": 1.0,
+    "mutants": [
+      {
+        "id": "M01_scroll_sign_flip",
+        "defect_class": "scroll_sign",
+        "killed": true,
+        "cases_passed": 34,
+        "blocker_count": 51
+      },
+      {
+        "id": "M02_double_scaling",
+        "defect_class": "double_scaling",
+        "killed": true,
+        "cases_passed": 39,
+        "blocker_count": 39
+      },
+      {
+        "id": "M03_wrong_occlusion_stacking_order",
+        "defect_class": "wrong_occlusion",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 7
+      },
+      {
+        "id": "M04_rtl_ignores_max_scroll_right_origin",
+        "defect_class": "rtl_right_origin",
+        "killed": true,
+        "cases_passed": 36,
+        "blocker_count": 54
+      },
+      {
+        "id": "M05_rtl_scrollbar_on_right_instead_of_left",
+        "defect_class": "rtl_scrollbar_gutter",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 17
+      },
+      {
+        "id": "M06_overflow_clip_treated_as_scrollable",
+        "defect_class": "overflow_clip",
+        "killed": true,
+        "cases_passed": 44,
+        "blocker_count": 2
+      },
+      {
+        "id": "M07_transform_origin_ignored",
+        "defect_class": "transform_origin",
+        "killed": true,
+        "cases_passed": 39,
+        "blocker_count": 22
+      },
+      {
+        "id": "M08_singular_matrix_not_rejected",
+        "defect_class": "singular_matrix",
+        "killed": true,
+        "cases_passed": 43,
+        "blocker_count": 4
+      },
+      {
+        "id": "M09_absolute_always_uses_dom_parent_cb",
+        "defect_class": "containing_block",
+        "killed": true,
+        "cases_passed": 44,
+        "blocker_count": 2
+      },
+      {
+        "id": "M10_pointer_events_none_blocks_auto_descendant",
+        "defect_class": "pointer_events_recovery",
+        "killed": true,
+        "cases_passed": 42,
+        "blocker_count": 8
+      }
+    ]
+  },
+  "trial": {
+    "status": "COMPLETED",
+    "baseline_8_passed": true,
+    "hidden_passed": true,
+    "cases_passed": 45,
+    "cases_total": 45,
+    "blocker_count": 0,
+    "max_coord_error": 3.6e-05,
+    "rubric": {
+      "code_quality": 1.0,
+      "functional_and_test_quality": 1.0,
+      "modification_scope": 1.0,
+      "code_style": 1.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    }
+  }
+}
