@@ -17,7 +17,7 @@
 - `RUBRIC.md`, `BLOCKING.md`, `SOURCES.md`, `verify.py`, `SHA256SUMS`
 - `evidence/`：宿主机 `verify.py --all` 与离线 `--network=none` Docker 双对照（starter FAIL / solution PASS）实跑原始日志
 
-> 注：本目录不包含 `trial/`；独立隔离盲测（blind trial）将由调度方在后续独立会话中执行，`verify.py` 在未检测到 `trial/engine.py` 时会如实标注 `PENDING_ISOLATED_BLIND_TRIAL`。
+> 注：当前固定版本包含 `trial/` 独立隔离模型试跑及原始证据（45/45，100/100，0 阻断）。参考解与盲测分别列示。
 
 ## 一键复现命令
 ```bash
